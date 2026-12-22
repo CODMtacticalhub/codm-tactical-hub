@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <link rel="manifest" href="./manifest.json">  
-<title>CODM Tactical Hub</title>
+<title>BATTLEVERSE — One Hub. Every Battle.</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#202020;--red:#ff3434;--text:#f5f5f5;--muted:#999;--border:#303030}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:90px}
+body.selector-mode{padding-bottom:24px} body.selector-mode nav{display:none} body.selector-mode #appHeader .switch-game{display:none}
 header{background:#101010;border-bottom:1px solid var(--border);padding:17px;position:sticky;top:0;z-index:10}
 .logo{font-size:19px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
 main{max-width:800px;margin:auto;padding:16px}
@@ -57,16 +58,43 @@ nav button{border:0;background:transparent;color:#777;font-size:10px;display:fle
 nav button.active{color:var(--red)}nav .icon{font-size:19px}
 footer{text-align:center;color:#555;font-size:11px;padding:20px}
 .status{font-size:12px;color:#aaa;line-height:1.7;margin-top:10px}
+#appHeader{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch-game{border:1px solid var(--border);background:var(--panel2);color:#fff;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:bold;white-space:nowrap}
+#gameSelector{padding-top:8px}
+.bv-brand{font-size:12px;letter-spacing:4px;color:var(--red);font-weight:900}
+.selector-hero{padding:28px 20px;border-radius:18px;background:radial-gradient(circle at 90% 10%,#552020 0,#211010 38%,#111 78%);border:1px solid #542222;margin-bottom:20px}
+.selector-hero h1{font-size:34px;line-height:1.05;margin:12px 0}
+.selector-hero p{font-size:13px;color:#bbb;line-height:1.6}
+.game-card{min-height:135px;position:relative;overflow:hidden;background:linear-gradient(145deg,#242424,#111);border:1px solid #383838;border-radius:15px;padding:15px;text-align:left;color:#fff;cursor:pointer}
+.game-card:active{transform:scale(.98)} .game-card .game-icon{font-size:27px;display:block;margin-bottom:12px}
+.game-card strong{display:block;font-size:15px}.game-card small{display:block;color:#aaa;font-size:10px;margin-top:6px;line-height:1.4}
+.game-card.available{border-color:#7b2929;background:linear-gradient(145deg,#351515,#141414)}
+.game-card .game-status{position:absolute;right:10px;top:10px;color:#ff7777;font-size:9px;font-weight:bold;letter-spacing:.5px}
+.selector-note{color:#888;font-size:11px;line-height:1.6;margin-top:16px}
 @media(min-width:600px){.grid,.weapon-list,.map-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="logo">CODM <span>TACTICAL HUB</span></div></header>
+<header id="appHeader"><div class="logo">BATTLE<span>VERSE</span></div><button class="switch-game" onclick="returnToGameSelector()">⇄ SWITCH GAME</button></header>
 <main>
 
-<section id="home" class="page">
+<section id="gameSelector">
+  <div class="selector-hero"><div class="bv-brand">BATTLEVERSE</div><h1>ONE HUB.<br>EVERY BATTLE.</h1><p>Choose your game and explore weapons, maps, tactics and competitive guides built to help you play smarter.</p></div>
+  <div class="section-title"><h2>Which game are you playing?</h2><span>SELECT A GAME</span></div>
+  <div class="grid">
+    <button class="game-card available" onclick="enterGame('codm')"><span class="game-status">AVAILABLE</span><span class="game-icon">🎯</span><strong>Call of Duty: Mobile</strong><small>Weapon loadouts, MP maps, BR guides and tactical tips.</small></button>
+    <button class="game-card" onclick="showComingSoon('Free Fire')"><span class="game-status">COMING SOON</span><span class="game-icon">🔥</span><strong>Free Fire</strong><small>Characters, weapons, pets and battle strategies.</small></button>
+    <button class="game-card" onclick="showComingSoon('PUBG Mobile')"><span class="game-status">COMING SOON</span><span class="game-icon">🪖</span><strong>PUBG Mobile</strong><small>Weapons, maps, rotations and squad tactics.</small></button>
+    <button class="game-card" onclick="showComingSoon('Blood Strike')"><span class="game-status">COMING SOON</span><span class="game-icon">⚡</span><strong>Blood Strike</strong><small>Strikers, weapons and fast-paced combat guides.</small></button>
+    <button class="game-card" onclick="showComingSoon('Standoff 2')"><span class="game-status">COMING SOON</span><span class="game-icon">💥</span><strong>Standoff 2</strong><small>Competitive maps, weapon guides and team play.</small></button>
+    <button class="game-card" onclick="showComingSoon('More games')"><span class="game-status">EXPANDING</span><span class="game-icon">＋</span><strong>More Games</strong><small>More mobile games will join the Battleverse.</small></button>
+  </div>
+  <p class="selector-note">BATTLEVERSE is an independent gaming companion platform and is not affiliated with the game publishers.</p>
+</section>
+
+<section id="home" class="page hidden">
 <div class="hero">
-<small>COMPETITIVE INTELLIGENCE</small>
+<small>CALL OF DUTY: MOBILE • TACTICAL DIVISION</small>
 <h1>Play Smarter.<br>Rank Higher.</h1>
 <p>Master weapons, dominate maps, improve your aim and become a smarter CODM player.</p>
 </div>
@@ -160,7 +188,7 @@ footer{text-align:center;color:#555;font-size:11px;padding:20px}
 <div class="panel"><h3>Update History</h3><p><b>Version 1.0.0</b><br>Initial Tactical Hub release with weapon database, map guides, BR guides and player tips.</p></div>
 </section>
 
-<footer>CODM TACTICAL HUB<br><br>Unofficial fan-made companion. Not affiliated with Activision.</footer>
+<footer>BATTLEVERSE • CALL OF DUTY: MOBILE DIVISION<br><br>Independent fan-made companion. Not affiliated with Activision or any game publisher.</footer>
 </main>
 
 <nav>
@@ -172,7 +200,12 @@ footer{text-align:center;color:#555;font-size:11px;padding:20px}
 </nav>
 
 <script>
-const APP_VERSION="1.0.0";
+const APP_VERSION="2.0.0";
+
+function enterGame(game){if(game!=="codm")return;document.body.classList.remove("selector-mode");document.getElementById("gameSelector").classList.add("hidden");showPage("home");}
+function returnToGameSelector(){document.body.classList.add("selector-mode");document.getElementById("gameSelector").classList.remove("hidden");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));window.scrollTo({top:0,behavior:"smooth"});}
+function showComingSoon(game){alert(game+" is planned for a future BATTLEVERSE release. The CODM division is available now.");}
+document.body.classList.add("selector-mode");
 // After creating your GitHub repository, replace this placeholder
 // with the raw URL of your version.json file.
 const UPDATE_MANIFEST_URL="YOUR_GITHUB_VERSION_JSON_RAW_URL";
@@ -316,7 +349,7 @@ document.getElementById("currentVersion").textContent=APP_VERSION;
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("CODM Hub offline support activated"))
+      .then(() => console.log("BATTLEVERSE offline support activated"))
       .catch(error => console.error("Service Worker error:", error));
   });
 }

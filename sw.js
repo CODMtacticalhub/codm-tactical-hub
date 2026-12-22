@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "codm-tactical-hub-v1";
+const CACHE_NAME = "battleverse-v2";
 
 const FILES_TO_CACHE = [
   "./",

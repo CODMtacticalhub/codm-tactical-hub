@@ -1,9 +1,9 @@
 
 {
-  "id": "/codm-tactical-hub/",
-  "name": "CODM Tactical Hub",
-  "short_name": "CODM Hub",
-  "description": "A Call of Duty Mobile companion for weapon loadouts, map tactics, and player tips.",
+  "id": "/battleverse/",
+  "name": "BATTLEVERSE — One Hub. Every Battle.",
+  "short_name": "BATTLEVERSE",
+  "description": "A multi-game mobile gaming companion for weapon guides, maps, tactics and competitive tips.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
